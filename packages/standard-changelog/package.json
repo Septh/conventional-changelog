@@ -1,14 +1,18 @@
 {
   "name": "standard-changelog",
-  "version": "4.0.0",
-  "description": "Generate a changelog from git metadata with Angular commit convention",
-  "bugs": {
-    "url": "https://github.com/conventional-changelog/conventional-changelog/issues"
-  },
-  "homepage": "https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/standard-changelog#readme",
+  "type": "module",
+  "version": "8.1.0",
+  "description": "Generate a changelog from git metadata with Angular commit convention.",
+  "author": "Steve Mao",
+  "license": "MIT",
+  "homepage": "https://conventional-changelog.js.org/standard-changelog/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/conventional-changelog/conventional-changelog.git"
+    "url": "https://github.com/conventional-changelog/conventional-changelog.git",
+    "directory": "packages/standard-changelog"
+  },
+  "bugs": {
+    "url": "https://github.com/conventional-changelog/conventional-changelog/issues"
   },
   "keywords": [
     "conventional-changelog",
@@ -17,23 +21,36 @@
     "changelog",
     "log"
   ],
-  "license": "MIT",
   "engines": {
-    "node": ">=16"
+    "node": ">=22"
+  },
+  "exports": "./src/index.ts",
+  "publishConfig": {
+    "bin": {
+      "standard-changelog": "./dist/cli.js"
+    },
+    "exports": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "directory": "package",
+    "linkDirectory": false
   },
   "files": [
-    "index.js",
-    "cli.mjs"
+    "dist"
   ],
-  "dependencies": {
-    "add-stream": "^1.0.0",
-    "conventional-changelog-angular": "workspace:^",
-    "conventional-changelog-core": "workspace:^",
-    "figures": "^3.2.0",
-    "meow": "^12.0.1",
-    "picocolors": "^1.0.0",
-    "sprintf-js": "^1.1.2",
-    "tempfile": "^5.0.0"
+  "scripts": {
+    "clear:package": "del ./package",
+    "clear:dist": "del ./dist",
+    "clear": "del ./package ./dist",
+    "prepublishOnly": "run build clear:package clean-publish",
+    "postpublish": "pnpm clear:package",
+    "build": "tsc -p tsconfig.build.json",
+    "test:types": "tsc --noEmit"
   },
-  "bin": "cli.mjs"
+  "dependencies": {
+    "@conventional-changelog/git-client": "workspace:^",
+    "conventional-changelog-angular": "workspace:^",
+    "conventional-changelog": "workspace:^"
+  }
 }

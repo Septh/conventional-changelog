@@ -1,66 +1,80 @@
-#  [![NPM version][npm-image]][npm-url] [![Build Status][travis-image]][travis-url] [![Dependency Status][daviddm-image]][daviddm-url] [![Coverage Status][coverage-image]][coverage-url]
+# conventional-changelog
 
-> Generate a changelog from git metadata
+[![ESM-only package][package]][package-url]
+[![NPM version][npm]][npm-url]
+[![Node version][node]][node-url]
+[![Install size][size]][size-url]
+[![Build status][build]][build-url]
+[![Coverage status][coverage]][coverage-url]
 
+[package]: https://img.shields.io/badge/package-ESM--only-ffe536.svg
+[package-url]: https://nodejs.org/api/esm.html
+
+[npm]: https://img.shields.io/npm/v/conventional-changelog.svg
+[npm-url]: https://npmjs.com/package/conventional-changelog
+
+[node]: https://img.shields.io/node/v/conventional-changelog.svg
+[node-url]: https://nodejs.org
+
+[size]: https://badgen.net/packagephobia/install/conventional-changelog
+[size-url]: https://packagephobia.com/result?p=conventional-changelog
+
+[build]: https://img.shields.io/github/actions/workflow/status/conventional-changelog/conventional-changelog/tests.yaml?branch=master
+[build-url]: https://github.com/conventional-changelog/conventional-changelog/actions
+
+[coverage]: https://coveralls.io/repos/github/conventional-changelog/conventional-changelog/badge.svg?branch=master
+[coverage-url]: https://coveralls.io/github/conventional-changelog/conventional-changelog?branch=master
+
+Generate a changelog from git metadata.
+
+*[Changelog?](https://speakerdeck.com/stevemao/compose-a-changelog)*
+
+> [!NOTE]
+> You don't have to use the angular commit convention. For the best result of the tool to tokenize your commit and produce flexible output, it's recommended to use a commit convention.
+
+## Install
+
+Install `conventional-changelog` along with the preset you want to use, for example `angular`:
+
+```bash
+# pnpm
+pnpm add conventional-changelog conventional-changelog-angular
+# yarn
+yarn add conventional-changelog conventional-changelog-angular
+# npm
+npm i conventional-changelog conventional-changelog-angular
+```
 
 ## Usage
 
-You most likely only need to use this module if you're building a library that provides an abstraction on top of conventional commits,  See [Getting started](https://github.com/conventional-changelog/conventional-changelog#getting-started) if you're an end-user.
+Pass the preset name with `-p`:
 
 ```sh
-$ npm install --save conventional-changelog
+conventional-changelog -p angular
 ```
+
+This will *not* overwrite any previous changelogs. The above generates a changelog based on commits since the last semver tag that matches the pattern of "Feature", "Fix", "Performance Improvement" or "Breaking Changes".
+
+All available command line parameters can be listed using CLI: `conventional-changelog --help`.
+
+JS API is also available:
 
 ```js
-var conventionalChangelog = require('conventional-changelog');
+import { ConventionalChangelog } from 'conventional-changelog'
 
-conventionalChangelog({
-  preset: 'angular'
-})
-  .pipe(process.stdout); // or any writable stream
+const generator = new ConventionalChangelog()
+  .readPackage()
+  .loadPreset('angular')
+
+generator
+  .writeStream()
+  .pipe(process.stdout)
 ```
 
-Or if you want to use your own custom preset:
+## Documentation
 
-```js
-var conventionalChangelog = require('conventional-changelog');
-
-var config = require('@org/conventional-changelog-custom-preset');
-conventionalChangelog({config})
-  .pipe(process.stdout); // or any writable stream
-```
-
-## API
-
-### conventionalChangelog([options, [context, [gitRawCommitsOpts, [parserOpts, [writerOpts]]]]])
-
-Returns a readable stream.
-
-#### options
-
-See the [conventional-changelog-core](https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/conventional-changelog-core) docs. The API is the same with the following changes or additions:
-
-##### preset
-
-Type: `string` Possible values: `'angular', 'atom', 'codemirror', 'conventionalcommits', 'ember', 'eslint', 'express', 'jquery', 'jshint'`
-
-It's recommended to use a preset so you don't have to define everything yourself. Presets are names of built-in `config`.
-
-A scoped preset package such as `@scope/conventional-changelog-custom-preset` can be used by passing `@scope/custom-preset` to this option.
-
-**NOTE:** `options.config` will be overwritten by the values of preset. You should use either `preset` or `config`, but not both.
-
-## [Notes for parent modules](https://github.com/conventional-changelog/conventional-changelog-core#notes-for-parent-modules)
+For comprehensive guides, CLI options, and API reference, visit the [documentation website](https://conventional-changelog.js.org/conventional-changelog/).
 
 ## License
 
 MIT
-
-[npm-image]: https://badge.fury.io/js/conventional-changelog.svg
-[npm-url]: https://npmjs.org/package/conventional-changelog
-[travis-image]: https://travis-ci.org/conventional-changelog/conventional-changelog.svg?branch=master
-[travis-url]: https://travis-ci.org/conventional-changelog/conventional-changelog
-[daviddm-image]: https://david-dm.org/conventional-changelog/conventional-changelog.svg?theme=shields.io
-[daviddm-url]: https://david-dm.org/conventional-changelog/conventional-changelog
-[coverage-image]: https://coveralls.io/repos/github/conventional-changelog/conventional-changelog/badge.svg?branch=master
-[coverage-url]: https://coveralls.io/github/conventional-changelog/conventional-changelog?branch=master

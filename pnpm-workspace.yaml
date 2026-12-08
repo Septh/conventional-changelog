@@ -1,2 +1,18 @@
 packages:
-  - 'packages/*'
+  - packages/*
+  - website
+catalog:
+  '@simple-libs/stream-utils': ^2.0.0
+  argue-cli: ^3.1.0
+  verkit: ^0.5.0
+autoInstallPeers: false
+allowBuilds:
+  esbuild: true
+  sharp: true
+  simple-git-hooks: true
+minimumReleaseAgeExclude:
+  # Own packages are taken right after they are published, younger than the day pnpm waits by default
+  - '@simple-libs/*'
+  - '@trigen/*'
+  - argue-cli
+workspaceConcurrency: 0

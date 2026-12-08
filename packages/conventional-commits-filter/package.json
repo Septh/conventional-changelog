@@ -1,31 +1,51 @@
 {
   "name": "conventional-commits-filter",
-  "version": "4.0.0",
-  "description": "Filter out reverted commits parsed by conventional-commits-parser",
-  "bugs": {
-    "url": "https://github.com/conventional-changelog/conventional-changelog/issues"
-  },
-  "homepage": "https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/conventional-commits-filter#readme",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/conventional-changelog/conventional-changelog.git"
-  },
+  "type": "module",
+  "version": "6.0.1",
+  "description": "Filter out reverted commits parsed by conventional-commits-parser.",
   "author": {
     "name": "Steve Mao",
     "email": "maochenyan@gmail.com",
     "url": "https://github.com/stevemao"
   },
-  "engines": {
-    "node": ">=16"
+  "license": "MIT",
+  "homepage": "https://conventional-changelog.js.org/commits-filter/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/conventional-changelog/conventional-changelog.git",
+    "directory": "packages/conventional-commits-filter"
   },
-  "files": [
-    "index.js"
-  ],
+  "bugs": {
+    "url": "https://github.com/conventional-changelog/conventional-changelog/issues"
+  },
   "keywords": [
     "filter",
     "conventional",
     "changelog",
     "commits"
   ],
-  "license": "MIT"
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": "./src/index.ts",
+  "publishConfig": {
+    "exports": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "directory": "package",
+    "linkDirectory": false
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "clear:package": "del ./package",
+    "clear:dist": "del ./dist",
+    "clear": "del ./package ./dist",
+    "prepublishOnly": "run build clear:package clean-publish",
+    "postpublish": "pnpm clear:package",
+    "build": "tsc -p tsconfig.build.json",
+    "test:types": "tsc --noEmit"
+  }
 }

@@ -3,7 +3,7 @@
 [![Build status][build]][build-url]
 [![Coverage status][coverage]][coverage-url]
 
-[build]: https://img.shields.io/github/actions/workflow/status/conventional-changelog/conventional-changelog/ci.yaml?branch=master
+[build]: https://img.shields.io/github/actions/workflow/status/conventional-changelog/conventional-changelog/tests.yaml?branch=master
 [build-url]: https://github.com/conventional-changelog/conventional-changelog/actions
 
 [coverage]: https://coveralls.io/repos/github/conventional-changelog/conventional-changelog/badge.svg?branch=master
@@ -11,38 +11,113 @@
 
 Generate a CHANGELOG from git metadata.
 
-## About this Repo
-
-The conventional-changelog repo is managed as a [monorepo](https://github.com/babel/babel/blob/master/doc/design/monorepo.md); it's composed of many npm packages.
-
-The original `conventional-changelog/conventional-changelog` API repo can be
-found in [packages/conventional-changelog](https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/conventional-changelog).
-
 ## Getting started
 
-It's recommended you use the high level [standard-version](https://github.com/conventional-changelog/standard-version) library, which is a drop-in replacement for npm's `version` command, handling automated version bumping, tagging and CHANGELOG generation.
+The original `conventional-changelog` package repo can be found in [packages/conventional-changelog](packages/conventional-changelog).
 
-Alternatively, if you'd like to move towards completely automating your release process as an output from CI/CD, consider using [semantic-release](https://github.com/semantic-release/semantic-release).
+If you are new to Conventional Commits, we recommend to read [The Complete Guide](https://conventional-changelog.js.org/getting-started/complete-guide/).
 
-You can also use one of the plugins if you are already using the tool:
+We recommend considering the following high level tools for automating versioning, tagging, and CHANGELOG generation:
 
-## Plugins Supporting Conventional Changelog
+- [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) — a drop-in replacement for npm's `version` command, handles automated version bumping, tagging, and CHANGELOG generation.
+- [semantic-release](https://github.com/semantic-release/semantic-release) — fully automates the release process from CI/CD, including version determination, changelog generation, and publishing.
+- [simple-release-action](https://simple-release.js.org/github-action/) — a simple GitHub Action to automate version bumps, changelogs, and releases. Supports monorepos and extensibility via addons.
 
-- [grunt](https://github.com/btford/grunt-conventional-changelog)
-- [gulp](https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/gulp-conventional-changelog)
-- [atom](https://github.com/conventional-changelog/atom-conventional-changelog)
-- [vscode](https://github.com/axetroy/vscode-changelog-generator)
-- [emacs](https://github.com/liuyinz/emacs-conventional-changelog)
+For more details, guides and API references, check out the [documentation website](https://conventional-changelog.js.org).
+
+## Skills
+
+This repository includes universal agent skills in the [skills](skills) directory. The currently available skill is:
+
+- [`conventional-commit-message`](skills/conventional-commit-message) — helps write Conventional Commit messages
+
+Install it with either package runner:
+
+```sh
+# pnpm
+pnpx skills add conventional-changelog/conventional-changelog --skill conventional-commit-message
+# npm
+npx skills add conventional-changelog/conventional-changelog --skill conventional-commit-message
+```
 
 ## Modules Important to Conventional Changelog Ecosystem
 
-- [conventional-changelog-cli](https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/conventional-changelog-cli) - the full-featured command line interface
-- [standard-changelog](https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/standard-changelog) - command line interface for the angular commit format.
-- [conventional-github-releaser](https://github.com/conventional-changelog/conventional-github-releaser) - Make a new GitHub release from git metadata
-- [conventional-recommended-bump](https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/conventional-recommended-bump) - Get a recommended version bump based on conventional commits
-- [conventional-commits-detector](https://github.com/conventional-changelog/conventional-commits-detector) - Detect what commit message convention your repository is using
-- [commitizen](https://github.com/commitizen/cz-cli) - Simple commit conventions for internet citizens.
-- [commitlint](https://github.com/conventional-changelog/commitlint) - Lint commit messages
+- [conventional-changelog](https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/conventional-changelog) - the full-featured command line interface
+- [standard-changelog](https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/standard-changelog) - command line interface for the angular commit format
+- [conventional-recommended-bump](https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/conventional-recommended-bump) - get a recommended version bump based on conventional commits
+- [commitizen](https://github.com/commitizen/cz-cli) - simple commit conventions for internet citizens.
+- [commitlint](https://github.com/conventional-changelog/commitlint) - lint commit messages
+
+## All Packages
+
+| Package | Version |
+|---------|---------|
+| [`conventional-changelog`](packages/conventional-changelog#readme) | [![NPM version][conventional-changelog-npm]][conventional-changelog-npm-url] |
+| [`conventional-changelog-angular`](packages/conventional-changelog-angular#readme) | [![NPM version][conventional-changelog-angular-npm]][conventional-changelog-angular-npm-url] |
+| [`conventional-changelog-conventionalcommits`](packages/conventional-changelog-conventionalcommits#readme) | [![NPM version][conventional-changelog-conventionalcommits-npm]][conventional-changelog-conventionalcommits-npm-url] |
+| [`conventional-changelog-preset-loader`](packages/conventional-changelog-preset-loader#readme) | [![NPM version][conventional-changelog-preset-loader-npm]][conventional-changelog-preset-loader-npm-url] |
+| [`conventional-changelog-writer`](packages/conventional-changelog-writer#readme) | [![NPM version][conventional-changelog-writer-npm]][conventional-changelog-writer-npm-url] |
+| [`conventional-commits-filter`](packages/conventional-commits-filter#readme) | [![NPM version][conventional-commits-filter-npm]][conventional-commits-filter-npm-url] |
+| [`conventional-commits-parser`](packages/conventional-commits-parser#readme) | [![NPM version][conventional-commits-parser-npm]][conventional-commits-parser-npm-url] |
+| [`conventional-recommended-bump`](packages/conventional-recommended-bump#readme) | [![NPM version][conventional-recommended-bump-npm]][conventional-recommended-bump-npm-url] |
+| [`@conventional-changelog/git-client`](packages/git-client#readme) | [![NPM version][git-client-npm]][git-client-npm-url] |
+| [`@conventional-changelog/template`](packages/template#readme) | [![NPM version][template-npm]][template-npm-url] |
+| [`standard-changelog`](packages/standard-changelog#readme) | [![NPM version][standard-changelog-npm]][standard-changelog-npm-url] |
+
+<!-- conventional-changelog -->
+
+[conventional-changelog-npm]: https://img.shields.io/npm/v/conventional-changelog.svg
+[conventional-changelog-npm-url]: https://www.npmjs.com/package/conventional-changelog
+
+<!-- conventional-changelog-angular -->
+
+[conventional-changelog-angular-npm]: https://img.shields.io/npm/v/conventional-changelog-angular.svg
+[conventional-changelog-angular-npm-url]: https://www.npmjs.com/package/conventional-changelog-angular
+
+<!-- conventional-changelog-conventionalcommits -->
+
+[conventional-changelog-conventionalcommits-npm]: https://img.shields.io/npm/v/conventional-changelog-conventionalcommits.svg
+[conventional-changelog-conventionalcommits-npm-url]: https://www.npmjs.com/package/conventional-changelog-conventionalcommits
+
+<!-- conventional-changelog-preset-loader -->
+
+[conventional-changelog-preset-loader-npm]: https://img.shields.io/npm/v/conventional-changelog-preset-loader.svg
+[conventional-changelog-preset-loader-npm-url]: https://www.npmjs.com/package/conventional-changelog-preset-loader
+
+<!-- conventional-changelog-writer -->
+
+[conventional-changelog-writer-npm]: https://img.shields.io/npm/v/conventional-changelog-writer.svg
+[conventional-changelog-writer-npm-url]: https://www.npmjs.com/package/conventional-changelog-writer
+
+<!-- conventional-commits-filter -->
+
+[conventional-commits-filter-npm]: https://img.shields.io/npm/v/conventional-commits-filter.svg
+[conventional-commits-filter-npm-url]: https://www.npmjs.com/package/conventional-commits-filter
+
+<!-- conventional-commits-parser -->
+
+[conventional-commits-parser-npm]: https://img.shields.io/npm/v/conventional-commits-parser.svg
+[conventional-commits-parser-npm-url]: https://www.npmjs.com/package/conventional-commits-parser
+
+<!-- conventional-recommended-bump -->
+
+[conventional-recommended-bump-npm]: https://img.shields.io/npm/v/conventional-recommended-bump.svg
+[conventional-recommended-bump-npm-url]: https://www.npmjs.com/package/conventional-recommended-bump
+
+<!-- git-client -->
+
+[git-client-npm]: https://img.shields.io/npm/v/@conventional-changelog/git-client
+[git-client-npm-url]: https://www.npmjs.com/package/@conventional-changelog/git-client
+
+<!-- template -->
+
+[template-npm]: https://img.shields.io/npm/v/@conventional-changelog/template
+[template-npm-url]: https://www.npmjs.com/package/@conventional-changelog/template
+
+<!-- standard-changelog -->
+
+[standard-changelog-npm]: https://img.shields.io/npm/v/standard-changelog
+[standard-changelog-npm-url]: https://www.npmjs.com/package/standard-changelog
 
 ## Node Support Policy
 

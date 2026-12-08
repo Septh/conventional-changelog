@@ -1,27 +1,48 @@
 {
   "name": "conventional-changelog-preset-loader",
-  "version": "4.0.0",
+  "type": "module",
+  "version": "6.0.1",
   "description": "Configuration preset loader for `conventional-changelog`.",
+  "author": "Hutson Betts",
+  "license": "MIT",
+  "homepage": "https://conventional-changelog.js.org/preset-loader/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/conventional-changelog/conventional-changelog.git"
+    "url": "https://github.com/conventional-changelog/conventional-changelog.git",
+    "directory": "packages/conventional-changelog-preset-loader"
+  },
+  "bugs": {
+    "url": "https://github.com/conventional-changelog/conventional-changelog/issues"
   },
   "keywords": [
     "conventional-changelog",
     "preset",
     "loader"
   ],
-  "license": "MIT",
   "engines": {
-    "node": ">=16"
+    "node": ">=22"
+  },
+  "exports": "./src/index.ts",
+  "publishConfig": {
+    "exports": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "directory": "package",
+    "linkDirectory": false
   },
   "files": [
-    "index.js"
+    "dist"
   ],
-  "bugs": {
-    "url": "https://github.com/conventional-changelog/conventional-changelog/issues"
+  "scripts": {
+    "clear:package": "del ./package",
+    "clear:dist": "del ./dist",
+    "clear": "del ./package ./dist",
+    "prepublishOnly": "run build clear:package clean-publish",
+    "postpublish": "pnpm clear:package",
+    "build": "tsc -p tsconfig.build.json",
+    "test:types": "tsc --noEmit"
   },
-  "homepage": "https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/conventional-changelog-preset-loader#readme",
   "devDependencies": {
     "conventional-changelog-angular": "workspace:^",
     "conventional-changelog-conventionalcommits": "workspace:^"
